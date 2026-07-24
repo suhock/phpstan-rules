@@ -1,0 +1,43 @@
+includes:
+  - phar://vendor/phpstan/phpstan/phpstan.phar/conf/bleedingEdge.neon
+  - vendor/phpstan/phpstan-strict-rules/rules.neon
+  - vendor/ergebnis/phpstan-rules/rules.neon
+
+parameters:
+  # Base config
+
+  level: 10
+  paths:
+    - src
+    - tests
+  excludePaths:
+    - tests/*/data/*
+
+  # Extra rules
+
+  checkImplicitMixed: true
+  #    checkMissingOverrideMethodAttribute: true # PHP 8.3+
+  checkBenevolentUnionTypes: true
+  checkUninitializedProperties: true
+  checkMissingCallableSignature: true
+  reportAnyTypeWideningInVarTag: true
+  reportIgnoresWithoutComments: true
+  reportPossiblyNonexistentGeneralArrayOffset: true
+  reportPossiblyNonexistentConstantArrayOffset: true
+  reportWrongPhpDocTypeInVarTag: true
+  ergebnis:
+    allRules: false
+    declareStrictTypes:
+      enabled: true
+    final:
+      enabled: true
+    finalInAbstractClass:
+      enabled: true
+    noCompact:
+      enabled: true
+    privateInFinalClass:
+      enabled: true
+    noErrorSuppression:
+      enabled: true
+    noEval:
+      enabled: true

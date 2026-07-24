@@ -1,0 +1,59 @@
+{
+    "name": "suhock/phpstan-rules",
+    "description": "A set of custom PHPStan rules",
+    "type": "phpstan-extension",
+    "keywords": [
+        "phpstan",
+        "static analysis",
+        "rules"
+    ],
+    "homepage": "https://github.com/suhock/phpstan-rules",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Matthew Suhocki",
+            "email": "matt@suhock.net"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "phpstan/phpstan": "^2.2"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "ergebnis/phpstan-rules": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5 || ^13.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Suhock\\PHPStan\\Rules\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Suhock\\PHPStan\\Rules\\": "tests/"
+        },
+        "exclude-from-classmap": [
+            "/tests/Classes/data/",
+            "/tests/Files/data/"
+        ]
+    },
+    "extra": {
+        "phpstan": {
+            "includes": [
+                "rules.neon"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "scripts": {
+        "php-cs-fixer": "php-cs-fixer fix .",
+        "phpstan": "phpstan analyse -c phpstan.neon.dist",
+        "test": "phpunit -c ."
+    }
+}

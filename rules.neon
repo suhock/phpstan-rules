@@ -1,0 +1,40 @@
+conditionalTags:
+    Suhock\PHPStan\Rules\Classes\NoStaticReturnTypeInFinalClassRule:
+        phpstan.rules.rule: %suhock.noStaticReturnTypeInFinalClass.enabled%
+    Suhock\PHPStan\Rules\Files\NoPhpstanIgnoreRule:
+        phpstan.rules.rule: %suhock.noPhpstanIgnore.enabled%
+
+parameters:
+    suhock:
+        # Flag redundant "static" return types on classes that cannot be extended.
+        noStaticReturnTypeInFinalClass:
+            enabled: true
+            # Skip methods whose "static" return type is inherited from an overridden parent method. Required on
+            # PHP 8.4 and earlier, where "static" cannot be narrowed to "self" in an override without a fatal error.
+            allowWhenOverriding: true
+        # Ban all ignore annotations except those whose identifiers are all allow-listed.
+        noPhpstanIgnore:
+            enabled: false
+            allowedIdentifiers: []
+
+parametersSchema:
+    suhock: structure([
+        noStaticReturnTypeInFinalClass: structure([
+            enabled: bool()
+            allowWhenOverriding: bool()
+        ])
+        noPhpstanIgnore: structure([
+            enabled: bool()
+            allowedIdentifiers: listOf(string())
+        ])
+    ])
+
+services:
+    -
+        class: Suhock\PHPStan\Rules\Classes\NoStaticReturnTypeInFinalClassRule
+        arguments:
+            allowWhenOverriding: %suhock.noStaticReturnTypeInFinalClass.allowWhenOverriding%
+    -
+        class: Suhock\PHPStan\Rules\Files\NoPhpstanIgnoreRule
+        arguments:
+            allowedIdentifiers: %suhock.noPhpstanIgnore.allowedIdentifiers%
